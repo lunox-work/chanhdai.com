@@ -57,6 +57,7 @@ const acceptsMarkdown = {
 }
 
 const nextConfig: NextConfig = {
+  serverExternalPackages: ["vibegarden"],
   /**
    * Stamped once per build and inlined. Reading the clock at render time would
    * instead report whenever a page was regenerated, which drifts on the ISR
@@ -249,4 +250,10 @@ const nextConfig: NextConfig = {
   },
 }
 
-export default nextConfig
+export default process.env.NODE_ENV === "development"
+  ? async (phase: string, context: { defaultConfig: unknown }) =>
+      (await import("vibegarden/next/config")).withVibegarden(nextConfig)(
+        phase,
+        context
+      )
+  : nextConfig

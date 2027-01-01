@@ -134,6 +134,9 @@ export default function RootLayout({
         <Providers>
           <NuqsAdapter>{children}</NuqsAdapter>
         </Providers>
+        {process.env.NODE_ENV === "development" && (
+          <Script src="/vibegarden/bubble.js" strategy="afterInteractive" />
+        )}
       </body>
     </html>
   )

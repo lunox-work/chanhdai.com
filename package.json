@@ -140,6 +140,7 @@
     "typescript": "6.0.3",
     "unist-builder": "3.0.0",
     "unist-util-visit": "^5.0.0",
+    "vibegarden": "^0.6.23",
     "vitest": "^4.1.8"
   },
   "engines": {
